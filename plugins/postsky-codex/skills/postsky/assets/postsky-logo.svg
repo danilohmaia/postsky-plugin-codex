@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="Post Sky">
+  <rect width="360" height="96" rx="20" fill="#0B0B0D"/>
+  <path d="M24 22h34c17 0 27 9 27 23S75 68 58 68H45v12H24V22Zm21 17v13h13c4 0 7-2 7-7s-3-6-7-6H45Z" fill="#E31B23"/>
+  <text x="104" y="61" fill="#F7F7F5" font-family="Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">POST SKY</text>
+</svg>

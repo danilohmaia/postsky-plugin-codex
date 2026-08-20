@@ -1,0 +1,722 @@
+/* ============================================================
+   PostSky — base.css
+   Estrutura do canvas, áreas seguras e utilidades de textura.
+
+   Este arquivo NÃO define aparência de marca. Ele garante que
+   todo slide tenha o mesmo canvas, a mesma área segura e as
+   mesmas convenções de marcação que o auditor sabe medir.
+
+   Aparência vive em estilos.css. Composição vive no HTML.
+   ============================================================ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ------------------------------------------------------------
+   1. Canvas
+   Um arquivo HTML = um slide. O elemento .slide é o canvas.
+   ------------------------------------------------------------ */
+
+html, body { width: var(--canvas-w, 1080px); height: var(--canvas-h, 1350px); }
+
+.slide {
+  position: relative;
+  width: var(--canvas-w, 1080px);
+  height: var(--canvas-h, 1350px);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-corpo), system-ui, sans-serif;
+  font-size: var(--corpo, 35px);
+  line-height: var(--leading-corpo, 1.46);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Formatos. Trocar a classe no .slide muda o canvas inteiro. */
+.f-45  { --canvas-w: 1080px; --canvas-h: 1350px; }  /* Instagram feed, padrão */
+.f-11  { --canvas-w: 1080px; --canvas-h: 1080px; }  /* quadrado */
+.f-916 { --canvas-w: 1080px; --canvas-h: 1920px; --zona-morta: 250px; } /* story/TikTok */
+
+/* ------------------------------------------------------------
+   2. Área segura
+   .palco é onde o conteúdo vive. Nada de texto fora dele.
+   O auditor reprova texto que cruze essa linha.
+   ------------------------------------------------------------ */
+
+.palco {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  padding:
+    var(--safe-topo, 84px)
+    var(--safe-lado, 78px)
+    calc(var(--safe-base, 96px) + var(--zona-morta, 0px))
+    var(--safe-lado, 78px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ancoragem vertical do conteúdo dentro do palco. */
+.ancora-base   { justify-content: flex-end; }
+.ancora-centro { justify-content: center; }
+.ancora-topo   { justify-content: flex-start; }
+.ancora-entre  { justify-content: space-between; }
+
+/* A capa usa ancora-centro por obrigação: o Instagram recorta
+   o 4:5 para 1:1 na grade do perfil, comendo 135px de cada
+   ponta. Manchete ancorada na base sai decapitada na grade.
+   O auditor verifica isso quando o slide tem data-capa. */
+
+/* Sangramento controlado: para o elemento que deve encostar na
+   borda de propósito (bloco de cor, faixa de imagem). Não vale
+   para texto. */
+.sangra-lado  { margin-left: calc(var(--safe-lado, 78px) * -1);
+                margin-right: calc(var(--safe-lado, 78px) * -1); }
+.sangra-topo  { margin-top: calc(var(--safe-topo, 84px) * -1); }
+.sangra-base  { margin-bottom: calc(var(--safe-base, 96px) * -1); }
+
+/* ------------------------------------------------------------
+   3. Papéis tipográficos
+   O auditor lê data-papel e cobra o piso de tamanho de cada um.
+   Use o atributo no elemento que contém o texto.
+   ------------------------------------------------------------ */
+
+[data-papel="sobretitulo"] {
+  font-family: var(--font-corpo), sans-serif;
+  font-size: var(--sobretitulo, 22px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-suave);
+}
+
+[data-papel="manchete"] {
+  font-family: var(--font-display), serif;
+  font-size: var(--manchete, 88px);
+  font-weight: var(--peso-display, 800);
+  line-height: var(--leading-display, 0.98);
+  letter-spacing: var(--tracking-display, -0.035em);
+  color: var(--ink);
+}
+
+[data-papel="corpo"] {
+  font-size: var(--corpo, 35px);
+  line-height: var(--leading-corpo, 1.46);
+  color: var(--ink);
+}
+
+[data-papel="numero"] {
+  font-family: var(--font-display), serif;
+  font-weight: var(--peso-display, 800);
+  font-size: var(--numero, 240px);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: var(--destaque);
+}
+
+[data-papel="legenda"] {
+  font-size: var(--legenda, 29px);
+  line-height: 1.3;
+  color: var(--ink-suave);
+}
+
+[data-papel="fonte"] {
+  font-size: var(--fonte-attr, 20px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-suave);   /* --ink-tenue é para linhas, não para texto:
+                                não passa em contraste e o auditor reprova */
+}
+
+/* Captura: texto de interface dentro de um print simulado, como
+   um recorte de site, terminal ou painel. Print de verdade tem
+   texto pequeno, e é isso que o faz parecer print.
+
+   Escopo estrito: vale só dentro de um contêiner de captura, nunca
+   para texto de leitura do slide. O piso cai para 16px, mas o
+   contraste continua sendo cobrado em AA: print ilegível não
+   comunica nada, só ocupa espaço.                                */
+[data-papel="captura"] { /* tamanho e cor vêm do componente */ }
+
+/* ------------------------------------------------------------
+   4. Destaque de palavra
+   Três tratamentos. Trocar só a cor é o mais fraco dos três.
+   ------------------------------------------------------------ */
+
+.d-cor    { color: var(--destaque); }
+
+.d-fundo  {
+  background: var(--destaque);
+  color: var(--destaque-ink);
+  padding: 0 0.14em 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.d-traco  {
+  color: var(--destaque);
+  border-bottom: 0.1em solid var(--destaque);
+  padding-bottom: 0.02em;
+}
+
+/* Contraste tipográfico: a palavra troca de FONTE, não de cor.
+
+   É o tratamento mais forte dos quatro e o único que funciona sem
+   depender de cor nenhuma, o que o torna a saída certa quando o
+   destaque da marca não passa contraste no estilo escolhido.
+
+   A dupla padrão é grotesca pesada com serifa itálica: as duas
+   letras têm construção oposta, e o olho separa as duas metades
+   da frase antes de ler. Em estilo cuja display JÁ é serifa, a
+   dupla se inverte, e o contraste vem da grotesca.
+
+     <h2 data-papel="manchete">
+       O que falta não é design. É <span class="d-contraste">curadoria</span>.
+     </h2>
+
+   Combina com .d-cor quando o estilo comporta os dois:
+
+     <span class="d-contraste d-cor">curadoria</span>
+
+   A serifa itálica no mesmo corpo da grotesca parece menor, por
+   causa da altura-x menor. A escala devolve isso. */
+.d-contraste {
+  font-family: var(--font-contraste), serif;
+  font-style: var(--contraste-estilo, italic);
+  font-weight: var(--contraste-peso, 400);
+  font-size: calc(1em * var(--contraste-escala, 1.06));
+  letter-spacing: var(--contraste-tracking, -0.012em);
+}
+
+/* ------------------------------------------------------------
+   5. Texturas de fundo
+   Vivem atrás do conteúdo (z-index 0-2) e nunca disputam espaço.
+   ------------------------------------------------------------ */
+
+.fundo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Grão. Tira o aspecto sintético do fundo chapado. Entre 3% e 6%
+   resolve; acima disso vira sujeira. Requer o <svg> do filtro
+   no documento (ver composicoes.md, seção Boilerplate). */
+.grao { position: absolute; inset: 0; z-index: 2;
+        filter: url(#ps-grao); opacity: var(--grao-alpha, 0.05);
+        pointer-events: none; }
+
+/* Halo: brilho radial da cor de destaque atrás do conteúdo. */
+.halo {
+  position: absolute; z-index: 1; border-radius: 50%;
+  width: var(--halo-d, 880px); height: var(--halo-d, 880px);
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--halo-cor, var(--destaque)) 22%, transparent) 0%,
+    transparent 68%);
+}
+
+/* Hastes: linhas finas cruzando o slide como textura. */
+.hastes {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: var(--hastes-alpha, 0.18);
+  background: repeating-linear-gradient(
+    var(--hastes-ang, 120deg),
+    transparent 0 var(--hastes-gap, 60px),
+    var(--hastes-cor, var(--ink-tenue)) var(--hastes-gap, 60px)
+    calc(var(--hastes-gap, 60px) + 1px));
+}
+
+/* Numeral fantasma: número gigante como textura de fundo.
+   Pode e deve vazar da margem. É fundo, não texto, por isso
+   leva aria-hidden e fica fora da auditoria de área segura. */
+.numeral {
+  position: absolute; z-index: 1;
+  font-family: var(--font-display), serif;
+  font-weight: var(--peso-display, 800);
+  font-size: var(--numeral-tam, 560px);
+  line-height: 0.75; letter-spacing: -0.06em;
+  color: var(--numeral-cor, var(--ink));
+  opacity: var(--numeral-alpha, 0.06);
+  user-select: none;
+}
+
+/* Barra de assinatura na lateral do slide inteiro. */
+.barra-lateral {
+  position: absolute; top: 0; bottom: 0; z-index: 3;
+  width: var(--barra-l, 10px); background: var(--destaque);
+}
+.barra-lateral.esq { left: 0; }
+.barra-lateral.dir { right: 0; }
+
+/* Scrim: véu obrigatório entre foto e texto. O auditor reprova
+   texto sobre imagem quando não encontra um .scrim no slide. */
+.scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(
+    var(--scrim-ang, 180deg),
+    rgba(0,0,0,var(--scrim-topo, 0.15)) 0%,
+    rgba(0,0,0,var(--scrim-meio, 0.50)) 52%,
+    rgba(0,0,0,var(--scrim-base, 0.88)) 100%);
+}
+
+/* ------------------------------------------------------------
+   5b. Recursos de superfície
+   Cada um existe porque um estilo depende dele. Use no máximo um
+   por slide: dois no volume máximo viram ruído.
+   ------------------------------------------------------------ */
+
+/* Malha de cor: dois ou três halos difusos formando um fundo com
+   profundidade. É pré-requisito do vidro — desfoque precisa de
+   algo atrás para desfocar, e sobre cor chapada o painel vira um
+   retângulo translúcido sem propósito. */
+/* Malha por manchas soltas. Mantida porque slides antigos usam,
+   mas .nevoa abaixo é o caminho melhor para fundo novo.
+
+   A queda da cor é em quatro paradas, não em duas. Com duas
+   (cor pura -> transparente) a mancha tem borda perceptível e o
+   fundo vira "bolas avulsas" flutuando; a queda gradual dissolve
+   a borda. O desfoque grande é parte do mesmo remédio: mancha de
+   660px pede desfoque de 100px, não de 40px. */
+.malha { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.malha b {
+  position: absolute; display: block; border-radius: 50%;
+  width: var(--w, 760px); height: var(--h, 660px);
+  background: radial-gradient(ellipse at center,
+    var(--c) 0%,
+    color-mix(in srgb, var(--c) 62%, transparent) 34%,
+    color-mix(in srgb, var(--c) 24%, transparent) 58%,
+    transparent 80%);
+  opacity: var(--o, 0.42);
+  filter: blur(var(--desfoque, 100px));
+}
+
+/* ------------------------------------------------------------
+   Névoa: o jeito certo de fazer fundo de cor sem imagem.
+
+   Três manchas elípticas pintadas na MESMA camada, em vez de
+   três elementos empilhados. A diferença importa: pintadas
+   juntas elas se misturam de verdade, como tinta molhada;
+   empilhadas, cada uma guarda a própria silhueta e o olho
+   identifica os discos.
+
+   O inset negativo tira as bordas do enquadramento. Mancha que
+   termina dentro do canvas mostra onde acaba, e é isso que
+   denuncia o gradiente como decoração colada por cima.
+
+     <div class="nevoa" style="--n1:#7C6BFF;--n2:#1E90FF;--n3:#FF4D9D"></div>
+
+   Posição de cada mancha em --p1/--p2/--p3, se precisar mexer.
+   ------------------------------------------------------------ */
+.nevoa {
+  position: absolute; inset: -12%; z-index: 1;
+  pointer-events: none;
+  opacity: var(--nevoa-alpha, 0.55);
+  filter: blur(var(--nevoa-desfoque, 60px)) saturate(var(--nevoa-sat, 1.05));
+  background:
+    radial-gradient(58% 48% at var(--p1, 18% 14%),
+      var(--n1, var(--destaque)) 0%,
+      color-mix(in srgb, var(--n1, var(--destaque)) 45%, transparent) 40%,
+      transparent 72%),
+    radial-gradient(54% 46% at var(--p2, 84% 30%),
+      var(--n2, var(--n1, var(--destaque))) 0%,
+      color-mix(in srgb, var(--n2, var(--n1, var(--destaque))) 42%, transparent) 42%,
+      transparent 74%),
+    radial-gradient(66% 54% at var(--p3, 46% 92%),
+      var(--n3, var(--n1, var(--destaque))) 0%,
+      color-mix(in srgb, var(--n3, var(--n1, var(--destaque))) 38%, transparent) 44%,
+      transparent 76%);
+}
+
+/* Pontilhado: mesma função da .grade (lá embaixo), com presença
+   ainda menor. Quadriculado marca estrutura; ponto só dá
+   superfície. */
+.pontos {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: var(--pontos-alpha, 0.5);
+  background-size: var(--pontos-gap, 40px) var(--pontos-gap, 40px);
+  background-image: radial-gradient(
+    var(--pontos-cor, var(--ink-tenue)) 1.4px, transparent 1.4px);
+}
+
+/* Veladura: lavagem de luz vinda de um canto. O recurso mais
+   barato para tirar o aspecto chapado de uma cor sólida, e o
+   único que praticamente nunca atrapalha o texto. */
+.veladura {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: var(--veladura-alpha, 0.5);
+  background: radial-gradient(
+    120% 90% at var(--veladura-pos, 15% 0%),
+    var(--veladura-cor, rgba(255,255,255,0.16)) 0%,
+    transparent 62%);
+}
+
+/* Vinheta: escurece as bordas e segura o olho no miolo. Em foto
+   com assunto centralizado faz o trabalho do scrim sem apagar a
+   imagem inteira. */
+.vinheta {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(
+    75% 65% at 50% 48%,
+    transparent 40%,
+    rgba(0,0,0,var(--vinheta-forca, 0.42)) 100%);
+}
+
+/* Vidro: painel translúcido com desfoque, borda de fio de cabelo e
+   brilho na aresta superior. O brilho é o que separa vidro de
+   retângulo cinza. */
+.vidro {
+  position: relative;
+  background: var(--vidro-fundo, rgba(255,255,255,0.07));
+  backdrop-filter: blur(var(--vidro-desfoque, 22px)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--vidro-desfoque, 22px)) saturate(1.4);
+  border: 1px solid var(--vidro-borda, rgba(255,255,255,0.14));
+  border-radius: var(--vidro-raio, 22px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+  padding: var(--vidro-respiro, 44px);
+}
+
+/* Moldura dupla: uma casca externa com respiro pequeno e o núcleo
+   dentro, com raio menor calculado. Dá aparência de peça montada
+   em vez de retângulo solto sobre o fundo. */
+.moldura {
+  padding: 10px; border-radius: 26px;
+  background: var(--moldura-fundo, rgba(255,255,255,0.05));
+  border: 1px solid var(--moldura-borda, rgba(255,255,255,0.09));
+}
+.moldura > * { border-radius: 16px; }   /* 26 menos o respiro */
+
+/* Sombra dura: deslocada, sem desfoque. Some com ela e o
+   neobrutalismo desaparece junto. */
+.dura {
+  border: var(--dura-borda, 4px) solid var(--ink);
+  box-shadow: var(--dura-desloc, 10px) var(--dura-desloc, 10px) 0 var(--ink);
+  border-radius: 0;
+}
+
+/* Varredura: linhas horizontais finas simulando tubo de imagem. */
+.varredura {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  opacity: var(--varredura-alpha, 0.22);
+  background: repeating-linear-gradient(
+    180deg, transparent 0 3px, rgba(0,0,0,0.55) 3px 4px);
+}
+
+/* Retícula: pontilhado de meio-tom, como impressão em jornal. */
+.reticula {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  opacity: var(--reticula-alpha, 0.16);
+  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size: var(--reticula-passo, 7px) var(--reticula-passo, 7px);
+}
+
+/* Vazamento de luz: mancha quente na borda, de filme velado.
+   O modo de mistura depende do substrato: screen clareia e só
+   aparece sobre fundo escuro; sobre creme ou branco use
+   .sobre-claro, que escurece em vez de clarear. */
+.vazamento {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  mix-blend-mode: screen; opacity: var(--vazamento-alpha, 0.5);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255,138,0,0.55) 0%, transparent 42%),
+    radial-gradient(ellipse at 0% 100%, rgba(255,60,60,0.30) 0%, transparent 38%);
+}
+.vazamento.sobre-claro {
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(196,120,40,0.55) 0%, transparent 46%),
+    radial-gradient(ellipse at 0% 100%, rgba(150,90,70,0.40) 0%, transparent 42%);
+}
+
+/* Mira: cantoneiras técnicas em volta de um bloco. */
+.mira { position: relative; padding: 30px 34px; }
+.mira::before, .mira::after {
+  content: ""; position: absolute; width: 26px; height: 26px;
+  border: 2px solid var(--destaque);
+}
+.mira::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.mira::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* Grade de blocos: composição em caixas de tamanhos diferentes. */
+.blocos {
+  display: grid; gap: var(--blocos-vao, 18px);
+  grid-template-columns: repeat(6, 1fr);
+}
+.blocos > * {
+  border-radius: var(--blocos-raio, 20px);
+  padding: var(--blocos-respiro, 32px);
+  background: var(--bg-alt);
+  grid-column: span 3;
+}
+.blocos > .largo { grid-column: span 6; }
+.blocos > .estreito { grid-column: span 2; }
+
+/* ------------------------------------------------------------
+   5c. Rodapé
+   Assinatura discreta com o @ da conta e, quando o usuário pede,
+   o contador de página. Vive dentro da área segura: por isso o
+   palco de um slide com rodapé ganha respiro extra embaixo, em
+   vez de o rodapé invadir a margem.
+
+     <div class="slide f-45 e-editorial-severo tem-rodape">
+       ...
+       <div class="rodape" data-papel="sobretitulo">
+         <span class="perfil"></span>
+         <span class="contador">03 / 09</span>
+       </div>
+
+   O @ vem de --handle, definido em marca.css. Não se digita à
+   mão em cada slide: mudar o @ na marca muda em todo lugar.
+   ------------------------------------------------------------ */
+
+.rodape {
+  position: absolute; z-index: 6;
+  left: var(--safe-lado, 78px);
+  right: var(--safe-lado, 78px);
+  bottom: calc(var(--safe-base, 96px) + var(--zona-morta, 0px));
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-corpo), sans-serif;
+  font-size: var(--rodape-tam, 24px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-suave);
+}
+
+/* O palco recua para não encostar no rodapé. Sem isso o texto do
+   último parágrafo cola na assinatura e passa na régua técnica. */
+.slide.tem-rodape .palco {
+  padding-bottom: calc(var(--safe-base, 96px) + 62px + var(--zona-morta, 0px));
+}
+
+/* O papel declarado serve para o auditor cobrar o piso certo; a
+   aparência continua vindo daqui. */
+.rodape[data-papel] { font-size: var(--rodape-tam, 24px); letter-spacing: 0.06em;
+                      text-transform: none; font-weight: 500; }
+.rodape .perfil::before { content: var(--handle, ""); }
+.rodape .contador { letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
+.rodape .contador b { color: var(--acento, var(--destaque)); font-weight: 600; }
+
+/* A capa TAMBÉM leva rodapé. Ela é o slide que mais circula
+   solto (grade do perfil, print, repost sem o carrossel), e
+   assinatura é o que traz o alcance de volta para a conta.
+   Na capa o rodapé vai leve: só o @, sem contador e sem
+   progresso, para não competir com a manchete.
+   .sem-rodape existe para o slide de CTA, que já assina de
+   forma mais forte, e para a exceção da capa com foto
+   sangrada onde nem o scrim resolve o contraste. */
+
+/* ------------------------------------------------------------
+   6. Progresso
+   Mostra a posição no carrossel sem gastar uma linha de texto.
+   Largura via style inline: --avanco: 40%.
+   ------------------------------------------------------------ */
+
+.progresso {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+  height: 4px; background: var(--ink-tenue);
+}
+.progresso::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--avanco, 0%); background: var(--destaque);
+}
+
+/* ------------------------------------------------------------
+   7. Imagem
+   Foto de fundo nunca é esticada nem cortada no meio do assunto.
+   Print/captura usa contain e mantém o arquivo inteiro visível.
+   ------------------------------------------------------------ */
+
+.foto-fundo {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--foto-pos, center);
+}
+
+.foto-faixa {
+  position: absolute; left: 0; right: 0; z-index: 0;
+  height: var(--faixa-h, 46%);
+  width: 100%; object-fit: cover; object-position: var(--foto-pos, center);
+}
+.foto-faixa.base { bottom: 0; }
+.foto-faixa.topo { top: 0; }
+
+.print {
+  width: 100%; max-height: var(--print-h, 520px);
+  object-fit: contain;               /* nunca cover em print */
+  border-radius: 16px;
+  background: var(--bg-alt);
+}
+
+/* ============================================================
+   8. Repertório
+   Elementos que separam slide competente de slide caprichado.
+
+   Nada aqui é obrigatório e nada aqui é para usar junto. A regra
+   de ousar em um lugar só continua valendo: um recurso de texto
+   mais um elemento gráfico por slide é o teto. Três viram enfeite
+   e o olho não sabe onde pousar.
+   ============================================================ */
+
+/* ---------- textura ------------------------------------------
+   O grão de 4% tira o aspecto sintético, mas some em fundo claro.
+   Estas duas são visíveis de propósito, para estilos que pedem
+   superfície física: papel, retrô, editorial impresso.          */
+
+.textura-papel {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  opacity: var(--textura-alpha, 0.5); mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(0deg,   rgba(0,0,0,.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg,  rgba(0,0,0,.035) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 30% 20%, rgba(0,0,0,.05) 0%, transparent 55%);
+}
+
+.textura-fina {   /* ruído quase imperceptível, para fundo escuro */
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  filter: url(#ps-grao); opacity: var(--textura-alpha, 0.10);
+}
+
+/* Grade cruzada. Diferente de .hastes, que são linhas paralelas:
+   esta desenha o quadriculado técnico de fundo. */
+.grade {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: var(--grade-alpha, 0.22);
+  background-image:
+    linear-gradient(var(--grade-cor, var(--ink-tenue)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade-cor, var(--ink-tenue)) 1px, transparent 1px);
+  background-size: var(--grade-passo, 92px) var(--grade-passo, 92px);
+}
+
+/* ---------- tratamentos de palavra ---------------------------
+   Um por slide. Dois competem entre si e nenhum vence.          */
+
+/* Marca-texto inclinado: o bloco reto parece software, o torto
+   parece feito à mão. Um grau e meio basta; mais que três vira
+   acidente.
+
+   O giro expande a caixa em uns cinco pixels de cada canto. Em vez
+   de proibir o marcado no começo da linha, a margem lateral abaixo
+   devolve esse espaço: o bloco girado fica alinhado com o texto
+   reto ao redor, em qualquer posição da frase. */
+.d-marcado {
+  background: var(--destaque); color: var(--destaque-ink);
+  padding: 0.04em 0.2em 0.1em; display: inline-block;
+  margin-inline: 6px;           /* compensa a expansão do giro */
+  transform: rotate(var(--marcado-giro, -1.6deg));
+  box-shadow: var(--marcado-sombra, 6px 6px 0 rgba(0,0,0,.22));
+}
+
+/* Marcador irregular: as bordas não são retas, como caneta
+   marca-texto de verdade passada com pressa. */
+.d-marcador {
+  position: relative; display: inline-block; padding: 0 0.12em;
+  isolation: isolate;           /* contexto próprio: sem isso o traço
+                                   do marcador cai atrás do fundo */
+  color: var(--destaque-ink);   /* tinta pareada com o marcador,
+                                   não com o fundo do slide */
+}
+.d-marcador::before {
+  content: ""; position: absolute; z-index: -1;
+  left: -0.06em; right: -0.06em; top: 0.14em; bottom: 0.06em;
+  background: var(--destaque);
+  transform: rotate(-0.8deg) skewX(-3deg);
+  clip-path: polygon(0 6%, 100% 0, 99% 92%, 1% 100%);
+}
+
+/* Sombra dura na tipografia: deslocada e sem desfoque, para
+   manchete em caixa alta ganhar peso sem aumentar de tamanho. */
+.t-relevo { text-shadow: var(--relevo, 7px 7px 0 var(--destaque)); }
+.t-relevo-fundo { text-shadow: var(--relevo, 5px 5px 0 var(--bg-alt)); }
+
+/* Contorno: letra vazada. Só em display grande; abaixo de 70px
+   o traço engole o miolo da letra. */
+.t-contorno {
+  color: transparent;
+  -webkit-text-stroke: var(--contorno, 3px) var(--ink);
+}
+
+/* Manuscrito: uma palavra, nunca uma frase. Serve para marcar a
+   voz humana no meio da tipografia de máquina. */
+.t-mao {
+  font-family: 'Caveat', cursive;
+  font-weight: 700; letter-spacing: 0.01em;
+  font-size: 1.24em; line-height: .9;
+  color: var(--destaque);
+}
+.t-marcador-mao { font-family: 'Permanent Marker', cursive; letter-spacing: .01em; }
+
+/* ---------- elementos gráficos ------------------------------- */
+
+/* Letra ou número gigante como marca d'água. É fundo: leva
+   aria-hidden e pode vazar da margem. */
+.marca-dagua {
+  position: absolute; z-index: 1; user-select: none;
+  font-family: var(--font-display), serif;
+  font-weight: var(--peso-display, 800);
+  font-size: var(--dagua-tam, 900px); line-height: .74;
+  letter-spacing: -0.06em;
+  color: var(--dagua-cor, var(--ink));
+  opacity: var(--dagua-alpha, 0.05);
+}
+
+/* Seta em pílula ou círculo, o gesto de "continua". */
+.seta {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--seta-d, 78px); height: var(--seta-d, 78px);
+  border: 2px solid var(--ink); border-radius: 999px;
+  font-size: calc(var(--seta-d, 78px) * .42); line-height: 1;
+  color: var(--ink);
+}
+.seta.cheia { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-ink); }
+.seta.larga { width: auto; padding: 0 30px; gap: 14px; }
+
+/* Etiqueta entre colchetes: metadado discreto no canto. */
+.colchete {
+  font-size: var(--colchete-tam, 22px); letter-spacing: .08em;
+  color: var(--ink-suave); line-height: 1.25;
+}
+.colchete::before { content: "["; margin-right: .18em; }
+.colchete::after  { content: "]"; margin-left: .18em; }
+
+/* Cabeçalho de autoria no topo: nome em cima, função embaixo. */
+/* Leva data-papel="sobretitulo" no HTML: é rótulo, e sem isso o
+   auditor cobra dele o piso de 30px do corpo. */
+.cabecalho {
+  position: absolute; z-index: 6; left: 0; right: 0;
+  top: var(--safe-topo, 84px); text-align: center;
+  line-height: 1.24;
+}
+.cabecalho b { display: block; font-weight: 700; font-size: 26px; color: var(--ink); }
+.cabecalho span { display: block; font-size: 24px; color: var(--ink-suave); }
+.slide.tem-cabecalho .palco { padding-top: calc(var(--safe-topo, 84px) + 86px); }
+
+/* Botão pílula. Não é clicável em imagem estática: existe como
+   sinal visual de chamada, e por isso nunca leva "clique aqui". */
+.pilula {
+  display: inline-block; border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  padding: 18px 36px; font-weight: 600; font-size: 30px;
+}
+.pilula.acento { background: var(--destaque); color: var(--destaque-ink); }
+
+/* Estrela de brilho, o respiro gráfico em composição muito limpa. */
+.estrela {
+  display: inline-block; width: var(--estrela-d, 64px); height: var(--estrela-d, 64px);
+  background: var(--destaque);
+  clip-path: polygon(50% 0,58% 35%,90% 12%,68% 44%,100% 50%,68% 56%,90% 88%,58% 65%,50% 100%,42% 65%,10% 88%,32% 56%,0 50%,32% 44%,10% 12%,42% 35%);
+}
+
+/* Espécime tipográfico: a mesma letra em pesos crescentes. Prova
+   de repertório em post sobre tipografia e identidade. */
+.especime {
+  display: flex; align-items: baseline; gap: 22px;
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--especime-tam, 110px); line-height: 1; color: var(--ink);
+}
+.especime span:nth-child(1) { font-weight: 200; }
+.especime span:nth-child(2) { font-weight: 400; }
+.especime span:nth-child(3) { font-weight: 600; }
+.especime span:nth-child(4) { font-weight: 800; }
+.especime span:nth-child(5) { font-weight: 900; }
+
+/* Cartão grande: bloco arredondado ocupando o miolo, com respiro
+   generoso. Vem das peças de agência, onde o cartão é o slide. */
+.cartao {
+  background: var(--destaque); color: var(--destaque-ink);
+  border-radius: var(--cartao-raio, 40px);
+  padding: var(--cartao-respiro, 56px);
+}

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Post Sky"
+  short_description: "Cria carrosséis e abre o Post Sky Studio"
+  icon_small: "./assets/postsky-mark.svg"
+  icon_large: "./assets/postsky-logo.svg"
+  brand_color: "#E31B23"
+  default_prompt: "Use $postsky para criar um carrossel completo e oferecer a edição no Studio."
+policy:
+  allow_implicit_invocation: true

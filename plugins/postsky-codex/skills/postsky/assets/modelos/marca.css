@@ -1,0 +1,127 @@
+/* ============================================================
+   marca.css — a identidade desta conta
+
+   Fonte da verdade da marca, lida direto pelo navegador: o que
+   está escrito aqui é exatamente o que aparece no slide, sem
+   tradução no meio.
+
+   DUAS CAMADAS, e a diferença entre elas é o que permite trocar
+   de estilo a cada post sem perder reconhecimento.
+
+     assinatura   sempre aplica. É o mínimo que faz o post ser
+                  reconhecido como seu: a cor de destaque e o @
+     paleta       só quando o slide pede, com .marca-cheia.
+                  Substitui o fundo e a tinta do estilo
+
+   Sem `.marca-cheia`, o estilo manda no fundo e a marca manda no
+   acento. É esse o padrão: um post pode ser neobrutal amarelo e
+   outro vidro noturno, e os dois continuam sendo seus.
+
+   Carregue DEPOIS de estilos.css:
+     <link rel="stylesheet" href="<kit>/base.css">
+     <link rel="stylesheet" href="<kit>/estilos.css">
+     <link rel="stylesheet" href="../../../marca/marca.css">
+   ============================================================ */
+
+/* ---------------------------------------------------- assinatura */
+
+.slide {
+  --destaque:      #FFB703;
+  --destaque-ink:  #023047;   /* tinta legível sobre o destaque */
+  --handle: "@seuperfil";
+
+  /* A MESMA cor, mais clara, para quando ela vira texto sobre
+     fundo escuro. Um destaque que passa 4.5:1 sobre branco
+     costuma dar 3.5:1 sobre preto, e o auditor reprova.
+
+     Regra ao derivar: suba a luminosidade e NÃO mexa na matiz.
+     #D6222A vira #F4646B, não vira laranja. Trocar a matiz entre
+     um slide e outro destrói o reconhecimento que a conta leva
+     meses construindo.
+
+     Se o seu destaque já é claro (amarelo, lima, creme), deixe
+     esta linha comentada: o fallback é o próprio destaque e nada
+     muda. */
+  /* --destaque-claro: #FFD469; */
+}
+
+/* Cores de apoio: OPCIONAIS, e a maioria das marcas não tem.
+   Deixe comentado se a sua tem uma cor só. Isso não empobrece
+   nada: os estilos que usam mais de uma cor caem sozinhos para
+   variação de tom do próprio destaque, que é mais elegante que
+   inventar uma cor que não é sua.
+
+   Descomente só se a identidade realmente tiver uma segunda e uma
+   terceira cor definidas. Elas nunca substituem o destaque: ele
+   continua sendo o que faz a conta ser reconhecida. O apoio
+   aparece em cartela, ícone e bloco, nunca na palavra destacada.
+
+   Regra ao escolher: apoio precisa passar contraste contra --bg
+   igual ao destaque, e não pode ser vizinho dele no círculo
+   cromático a ponto de confundir qual é qual. */
+
+/*
+.slide {
+  --apoio-1: #2A9D8F;
+  --apoio-2: #E76F51;
+  --apoio-1-ink: #FFFFFF;
+  --apoio-2-ink: #1B1712;
+}
+*/
+
+/* Tipografia: deixe comentado. Cada estilo traz um par calibrado
+   junto com a escala e a entrelinha, e metade da identidade de um
+   estilo é a tipografia dele. Descomente só se a marca tiver fonte
+   própria de verdade, e confira o resultado em cada estilo que
+   você usa: o tamanho de manchete foi calibrado para a original. */
+
+/* --font-display: ''; */
+/* --font-corpo:   ''; */
+
+/* -------------------------------------------------------- paleta */
+
+.slide.marca-cheia {
+  --bg:        #023047;
+  --bg-alt:    #011F2E;
+  --ink:       #F5F9FB;
+  --ink-suave: #8ECAE6;
+  --ink-tenue: rgba(142,202,230,0.20);   /* fios e bordas, nunca texto */
+}
+
+/* ============================================================
+   QUANDO O DESTAQUE DA MARCA NÃO CABE NO ESTILO
+
+   Um destaque amarelo sobre o fundo amarelo do neobrutal some. O
+   auditor reprova por contraste, e a correção não é trocar a cor
+   da marca: é trazer a marca por outro caminho no slide.
+
+   Em ordem de preferência:
+
+   1. Usar `.marca-cheia` nesse post, e aí o fundo vira o seu
+   2. Manter o destaque do estilo no texto e assinar a marca em
+      elemento não-textual: barra lateral, régua, borda do painel
+   3. Escurecer ou clarear o mesmo tom da marca até passar em
+      contraste, mantendo a matiz. Nunca trocar de matiz
+
+   Trocar a matiz do destaque entre posts destrói o reconhecimento
+   que a conta leva meses construindo. É a única coisa que
+   realmente não pode variar.
+
+   ------------------------------------------------------------
+   COMO DERIVAR ESTE ARQUIVO DE UMA COR SÓ
+
+   1. A cor citada primeiro é quase sempre o DESTAQUE, não o
+      fundo. Ninguém escolhe fundo como cor de marca
+   2. O fundo sai da temperatura do destaque, nunca do cinza
+      neutro: cinza puro atrás de cor saturada apaga a marca
+   3. --bg-alt é o --bg com 6% a 10% a menos de luminosidade
+   4. --ink não é branco puro sobre fundo escuro: misture 2% a 4%
+      da cor do fundo, senão vibra
+   5. --ink-suave precisa passar em 4.5:1 contra --bg. Opacidade
+      abaixo de 0.60 quase nunca passa
+   6. --destaque-ink é o par legível medido contra o destaque:
+      amarelo pede tinta escura, vinho pede clara
+
+   TRÊS CORES DA MARCA: a mais saturada vira --destaque, a mais
+   escura vira --bg, a mais clara vira --ink-suave.
+   ============================================================ */

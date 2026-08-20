@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Post Sky Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Pular para o editor</a>
+  <header class="topbar">
+    <div class="brand" aria-label="Post Sky Studio">
+      <span class="brand-mark">P</span>
+      <span><strong>POST SKY</strong><small>STUDIO</small></span>
+    </div>
+    <div class="document-meta">
+      <span id="document-title">Carregando projeto...</span>
+      <span id="save-status" class="save-status" role="status" aria-live="polite">Abrindo</span>
+    </div>
+    <div class="toolbar" aria-label="Exportação">
+      <button id="download-current" class="button secondary" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 19h14"/></svg>
+        Baixar slide
+      </button>
+      <button id="download-all" class="button primary" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+        Exportar tudo (.zip)
+      </button>
+    </div>
+  </header>
+
+  <nav class="filmstrip-shell" aria-label="Slides do carrossel">
+    <div class="filmstrip-heading"><span>SLIDES</span><strong id="slide-count">0</strong></div>
+    <div id="filmstrip" class="filmstrip"></div>
+  </nav>
+
+  <main id="workspace" class="workspace">
+    <section class="canvas-area" aria-label="Prancheta">
+      <div class="canvas-toolbar">
+        <div><strong id="current-name">Slide</strong><span id="current-size">1080 × 1350 px</span></div>
+        <p>Arraste os elementos ou use as setas para mover 1 px</p>
+      </div>
+      <div id="stage-shell" class="stage-shell">
+        <div id="stage" class="stage" tabindex="0" aria-label="Slide editável"></div>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="Propriedades">
+      <div class="inspector-header">
+        <span>PROPRIEDADES</span>
+        <strong id="selection-label">Nenhum elemento</strong>
+      </div>
+
+      <section class="panel-section">
+        <h2>Cores do projeto</h2>
+        <div id="theme-controls" class="theme-controls"></div>
+      </section>
+
+      <section class="panel-section element-section">
+        <h2>Elemento selecionado</h2>
+        <div id="element-empty" class="empty-state">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 8-6 2-2 6L5 3Z"/></svg>
+          <p>Clique em um texto ou elemento no slide para editar.</p>
+        </div>
+        <form id="element-form" class="element-form" hidden></form>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,1100 @@
+/* ============================================================
+   PostSky — estilos.css
+   Tokens de aparência. Um estilo por carrossel, mantido por meses.
+
+   Cada estilo traz mais que paleta: traz o par tipográfico, a
+   escala, a margem e o comportamento de textura. A assinatura
+   ESTRUTURAL de cada um (quais composições usar, o que nunca
+   fazer) está em estilos.md. Ler os dois juntos.
+
+   Aplicar no elemento raiz: <div class="slide f-45 e-editorial-severo">
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Permanent+Marker&family=Archivo+Black&family=Archivo:wght@400;600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;600;700&family=Inter+Tight:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Nunito:wght@600;800;900&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&family=Sora:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;800&display=swap');
+
+/* Escala padrão. Cada estilo sobrescreve o que precisa. */
+.slide {
+  --manchete: 88px;
+  --corpo: 35px;
+  --legenda: 31px;
+  --sobretitulo: 22px;
+  --numero: 240px;
+  --fonte-attr: 20px;
+  --leading-display: 0.98;
+  --leading-corpo: 1.46;
+  --tracking-display: -0.035em;
+  --peso-display: 800;
+  --safe-topo: 84px;
+  --safe-lado: 78px;
+  --safe-base: 96px;
+  --grao-alpha: 0;
+
+  /* Fonte de contraste, usada por .d-contraste na palavra-chave
+     da manchete. O padrão é serifa itálica, que faz par com as
+     grotescas da maioria dos estilos. Os estilos cuja display já
+     é serifa invertem isso abaixo. */
+  --font-contraste: 'Instrument Serif';
+  --contraste-estilo: italic;
+  --contraste-peso: 400;
+  --contraste-escala: 1.06;
+
+  /* Acento para quando o destaque vira TEXTO.
+
+     Nos estilos claros é o próprio destaque. Nos escuros passa a
+     ser --destaque-claro, que a marca declara: um vermelho que
+     passa 4.5:1 sobre branco dá 3.5:1 sobre preto, e o auditor
+     reprova com razão.
+
+     A correção nunca é trocar a matiz, que é a única coisa da
+     marca que não pode variar. É a mesma cor mais clara, e quem
+     sabe qual é ela é o marca.css. Sem --destaque-claro
+     declarado, nada muda: o fallback é o próprio destaque. */
+  --acento: var(--destaque);
+}
+
+/* ------------------------------------------------------------
+   1. Editorial severo
+   Escuro, serifa de display com peso, respiro largo. Autoridade
+   sem gritar. Bom para análise, opinião, deep-dive.
+   ------------------------------------------------------------ */
+.e-editorial-severo {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #101418;
+  --bg-alt: #1A2128;
+  --ink: #F4F1EA;
+  --ink-suave: rgba(244,241,234,0.66);
+  --ink-tenue: rgba(244,241,234,0.16);
+  --destaque: #E4572E;
+  --destaque-ink: #101418;
+  --font-display: 'Fraunces';
+  --font-corpo: 'Space Grotesk';
+  /* display já é serifa: o contraste vem da grotesca */
+  --font-contraste: 'Space Grotesk';
+  --contraste-estilo: normal;
+  --contraste-peso: 700;
+  --contraste-escala: 0.94;
+  --peso-display: 900;
+  --leading-display: 1.02;
+  --tracking-display: -0.022em;
+  --manchete: 92px;
+  --safe-lado: 92px;
+  --grao-alpha: 0.045;
+  --textura-alpha: 0.09;   /* fina, quase imperceptivel */
+}
+
+/* ------------------------------------------------------------
+   2. Bloco cromático
+   Blocos de cor sólida dividindo o canvas em faixas. Sans
+   gorda, alto contraste. O ritmo vem da divisão, não da textura.
+   Bom para dado, lista, conteúdo com números.
+   ------------------------------------------------------------ */
+.e-bloco-cromatico {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #023047;
+  --bg-alt: #011F2E;
+  --ink: #F5F9FB;
+  --ink-suave: #8ECAE6;
+  --ink-tenue: rgba(142,202,230,0.20);
+  --destaque: #FFB703;
+  --destaque-ink: #023047;
+  --font-display: 'Bricolage Grotesque';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 0.96;
+  --tracking-display: -0.038em;
+  --manchete: 92px;
+  --numero: 280px;
+  --grao-alpha: 0.04;
+}
+
+/* ------------------------------------------------------------
+   3. Suíço tenso
+   Branco, grade visível, tipografia neutra pesada, uma única cor
+   de acento. A informação é a estética. Bom para método,
+   framework, princípio, comparação.
+   ------------------------------------------------------------ */
+.e-suico-tenso {
+  --bg: #FFFFFF;
+  --bg-alt: #F1F1EF;
+  --ink: #111111;
+  --ink-suave: rgba(17,17,17,0.60);
+  --ink-tenue: rgba(17,17,17,0.14);
+  --destaque: #D6222A;
+  --destaque-ink: #FFFFFF;
+  --font-display: 'Inter Tight';
+  --font-corpo: 'Inter';
+  --peso-display: 900;
+  --leading-display: 0.94;
+  --tracking-display: -0.042em;
+  --manchete: 96px;
+  --safe-lado: 84px;
+  --hastes-alpha: 0.5;
+  --hastes-cor: rgba(17,17,17,0.10);
+  --grao-alpha: 0;
+
+  /* Veladura calibrada para este estilo. Branco chapado em
+     sequência longa cansa e denuncia arte gerada: seis slides
+     brancos idênticos passam a parecer o mesmo slide.
+
+     A lavagem entra fraca de propósito. Ela não é para ser vista,
+     é para o fundo deixar de ser uma chapa. Se você percebe o
+     degradê antes de ler o texto, ele está forte demais. */
+  --veladura-cor: rgba(17,17,17,0.055);
+  --veladura-alpha: 1;
+}
+
+/* Fundo alternativo do estilo, para intercalar na sequência. O
+   contraste da tinta não muda: o cinza é claro o bastante para o
+   preto continuar passando com folga. */
+.e-suico-tenso.superficie-alt { --bg: #F1F1EF; }
+
+/* Invertido, para o slide de quebra ou o fechamento. */
+.e-suico-tenso.superficie-escura {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #111111;
+  --bg-alt: #1C1C1C;
+  --ink: #FFFFFF;
+  --ink-suave: rgba(255,255,255,0.72);
+  --ink-tenue: rgba(255,255,255,0.22);
+  --hastes-cor: rgba(255,255,255,0.10);
+  --veladura-cor: rgba(255,255,255,0.05);
+}
+
+/* O destaque da marca foi calibrado contra o fundo CLARO do
+   estilo. Invertida a superfície, ele costuma cair abaixo de AA:
+   um vermelho de marca em 4.5:1 sobre branco dá 3.6:1 sobre
+   preto, e o auditor reprova com razão.
+
+   A correção não é trocar a cor da marca, que é a única coisa
+   que não pode variar. É clarear o MESMO tom, mantendo a matiz,
+   e só onde ele vira texto. O color-mix lê o destaque de quem
+   estiver aplicado, então isto funciona com qualquer marca. */
+.e-suico-tenso.superficie-escura .d-cor,
+.e-suico-tenso.superficie-escura [data-papel="numero"],
+.e-suico-tenso.superficie-escura b {
+  color: color-mix(in srgb, var(--destaque) 66%, #FFFFFF);
+}
+
+/* ------------------------------------------------------------
+   4. Brutal quente
+   Cor saturada, caixa alta, sombra dura sem desfoque, raio zero.
+   Barulhento de propósito. Bom para provocação, take opinativo,
+   frase de impacto. Cansa em série longa.
+   ------------------------------------------------------------ */
+.e-brutal-quente {
+  --bg: #FFD400;
+  --bg-alt: #FFFFFF;
+  --ink: #0A0A0A;
+  --ink-suave: rgba(10,10,10,0.72);
+  --ink-tenue: rgba(10,10,10,0.22);
+  --destaque: #FF3B30;
+  --destaque-ink: #FFFFFF;
+  --font-display: 'Archivo';
+  --font-corpo: 'Space Grotesk';
+  --peso-display: 900;
+  --leading-display: 0.92;
+  --tracking-display: -0.045em;
+  --manchete: 104px;
+  --safe-lado: 72px;
+  --grao-alpha: 0;
+}
+.e-brutal-quente [data-papel="manchete"] { text-transform: uppercase; }
+.e-brutal-quente .caixa {
+  border: 5px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--ink);   /* dura, sem blur */
+  background: var(--bg-alt);
+  padding: 40px 42px;
+}
+
+/* ------------------------------------------------------------
+   5. Terminal
+   Mono em tudo, fundo quase preto, fósforo. Dev, automação, IA.
+   Envelhece rápido fora do nicho.
+   ------------------------------------------------------------ */
+.e-terminal {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #0A0E0C;
+  --bg-alt: #111815;
+  --ink: #D8F5E3;
+  --ink-suave: rgba(216,245,227,0.58);
+  --ink-tenue: rgba(216,245,227,0.16);
+  --destaque: #38E08B;
+  --destaque-ink: #0A0E0C;
+  --font-display: 'IBM Plex Mono';
+  --font-corpo: 'IBM Plex Mono';
+  /* mono com serifa itálica briga; aqui o contraste é o peso */
+  --font-contraste: 'IBM Plex Mono';
+  --contraste-estilo: normal;
+  --contraste-peso: 700;
+  --contraste-escala: 1;
+  --peso-display: 700;
+  --leading-display: 1.14;
+  --tracking-display: -0.01em;
+  --manchete: 68px;
+  --corpo: 32px;
+  --leading-corpo: 1.52;
+  --grao-alpha: 0;
+}
+
+/* ------------------------------------------------------------
+   6. Papel impresso
+   Creme com grão, serifa de jornal, fios horizontais finos.
+   Bom para notícia, retrospectiva, análise de mercado.
+   ------------------------------------------------------------ */
+.e-papel-impresso {
+  --bg: #F4EFE4;
+  --bg-alt: #E7DFCE;
+  --ink: #1B1712;
+  --ink-suave: rgba(27,23,18,0.62);
+  --ink-tenue: rgba(27,23,18,0.20);
+  --destaque: #A03A1E;
+  --destaque-ink: #F4EFE4;
+  --font-display: 'Playfair Display';
+  --font-corpo: 'Inter';
+  --font-contraste: 'Inter';
+  --contraste-estilo: normal;
+  --contraste-peso: 700;
+  --contraste-escala: 0.92;
+  --peso-display: 900;
+  --leading-display: 1.0;
+  --tracking-display: -0.02em;
+  --manchete: 90px;
+  --safe-lado: 88px;
+  --grao-alpha: 0.06;
+  --textura-alpha: 0.62;   /* papel, visivel de proposito */
+}
+.e-papel-impresso .fio {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink-tenue);
+  padding: 14px 0;
+}
+
+/* ============================================================
+   ESTILOS 7 A 14
+   Acrescentados quando a política mudou: o estilo passa a ser
+   escolha por post, e um catálogo de seis não sustenta variedade
+   ao longo de meses. A identidade fica na marca; o estilo é a
+   roupa daquele conteúdo.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   7. Vidro noturno
+   Fundo escuro com malha de cor difusa e painéis de vidro sutis.
+   O vidro só funciona porque tem malha atrás para desfocar: sobre
+   cor chapada o painel vira retângulo translúcido sem propósito.
+   Bom para lançamento, bastidor de produto, conteúdo de tecnologia.
+   ------------------------------------------------------------ */
+.e-vidro-noturno {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #07070C;
+  --bg-alt: #0E0E16;
+  --ink: #EDEDF2;
+  --ink-suave: rgba(237,237,242,0.68);
+  --ink-tenue: rgba(255,255,255,0.10);
+  --destaque: #7C6BFF;
+  --destaque-ink: #07070C;
+  --font-display: 'Sora';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.02;
+  --tracking-display: -0.03em;
+  --manchete: 84px;
+  --safe-lado: 88px;
+  --vidro-fundo: rgba(255,255,255,0.06);
+  --vidro-borda: rgba(255,255,255,0.13);
+  --vidro-desfoque: 26px;
+  --grao-alpha: 0.03;
+  --textura-alpha: 0.07;
+
+  /* Névoa do estilo. Três matizes vizinhos no círculo cromático
+     (violeta, azul, magenta) em vez de opostos: vizinhos se
+     dissolvem um no outro, opostos brigam e marcam a fronteira
+     onde se encontram. */
+  --n1: #7C6BFF;
+  --n2: #2C6BFF;
+  --n3: #C44BFF;
+  --nevoa-alpha: 0.46;
+  --nevoa-desfoque: 72px;
+}
+/* Nunca use pure black aqui: em tela OLED ele borra o degradê. */
+
+/* O fundo deste estilo é <div class="nevoa"></div>, não .malha.
+   O vidro precisa de variação atrás dele para ter o que desfocar,
+   e a névoa entrega isso sem desenhar discos. */
+
+/* ------------------------------------------------------------
+   8. Aurora
+   Malha de cor fluida ocupando o slide, tipografia geométrica
+   expressiva por cima. A cor é o assunto; o texto é sóbrio.
+   Bom para tema abstrato, tendência, futuro, virada de ano.
+   ------------------------------------------------------------ */
+.e-aurora {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #0B0A18;
+  --bg-alt: #141230;
+  --ink: #F7F5FF;
+  --ink-suave: rgba(247,245,255,0.72);
+  --ink-tenue: rgba(247,245,255,0.16);
+  --destaque: #4DE0C8;
+  --destaque-ink: #0B0A18;
+  --font-display: 'Syne';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.0;
+  --tracking-display: -0.028em;
+  --manchete: 88px;
+  --grao-alpha: 0.04;
+  --textura-alpha: 0.08;
+
+  /* Aqui a cor É o conteúdo, então a névoa sobe de intensidade e
+     ocupa mais área. Ainda assim a queda é gradual: aurora de
+     verdade não tem borda, e é a borda que faz um degradê parecer
+     adesivo colado no fundo. */
+  --n1: #4DE0C8;
+  --n2: #3C6DF0;
+  --n3: #B14DE0;
+  --nevoa-alpha: 0.62;
+  --nevoa-desfoque: 80px;
+  --nevoa-sat: 1.12;
+}
+
+/* Fundo: <div class="nevoa"></div>. Se precisar de mais drama,
+   mexa em --nevoa-alpha e nas posições --p1/--p2/--p3, nunca no
+   desfoque para baixo: desfoque pequeno é o que cria o disco. */
+
+/* ------------------------------------------------------------
+   9. Neobrutal
+   Borda preta grossa, sombra deslocada sem desfoque, cor saturada,
+   raio zero. Gradiente e sombra difusa matam o estilo.
+   Bom para provocação, anúncio, lista curta e barulhenta.
+   ------------------------------------------------------------ */
+.e-neobrutal {
+  --bg: #FFDB58;
+  --bg-alt: #FFFFFF;
+  --ink: #0A0A0A;
+  --ink-suave: rgba(10,10,10,0.74);
+  --ink-tenue: rgba(10,10,10,0.28);
+  --destaque: #FF5252;
+  --destaque-ink: #0A0A0A;   /* tinta preta: branco sobre este vermelho da 3.19:1 */
+  --font-display: 'Archivo Black';
+  --font-corpo: 'Space Grotesk';
+  --peso-display: 400;          /* a Archivo Black já é o peso */
+  --leading-display: 0.98;
+  --tracking-display: -0.028em;
+  --manchete: 88px;
+  --safe-lado: 74px;
+  --dura-borda: 4px;
+  --dura-desloc: 10px;
+  --grao-alpha: 0;
+}
+
+/* ------------------------------------------------------------
+   10. Bento
+   Blocos arredondados de tamanhos diferentes, pouco espaço morto.
+   Ótimo para lista, comparação e passo a passo; ruim para
+   manifesto, porque fragmenta a frase única.
+   ------------------------------------------------------------ */
+.e-bento {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #0F1220;
+  --bg-alt: #1A1F35;
+  --ink: #F0F1F7;
+  --ink-suave: rgba(240,241,247,0.66);
+  --ink-tenue: rgba(240,241,247,0.14);
+  --destaque: #6C8CFF;
+  --destaque-ink: #0F1220;
+  --font-display: 'Plus Jakarta Sans';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.06;
+  --tracking-display: -0.026em;
+  --manchete: 76px;
+  --safe-lado: 72px;
+  --blocos-raio: 22px;
+  --blocos-vao: 18px;
+  --grao-alpha: 0;
+
+  /* Cor dos blocos, em três degraus.
+
+     Com marca de UMA cor (o caso comum), os três degraus são o
+     mesmo destaque em concentrações diferentes: o bento ganha
+     ritmo por tom, sem inventar cor que não é da marca.
+
+     Com --apoio-1 e --apoio-2 definidos em marca.css, cada degrau
+     assume uma cor de verdade e a grade fica policromática. É a
+     mesma marcação: só o marca.css muda. */
+  --bloco-1: var(--destaque);
+  --bloco-2: var(--apoio-1, color-mix(in srgb, var(--destaque) 58%, var(--bg)));
+  --bloco-3: var(--apoio-2, color-mix(in srgb, var(--destaque) 26%, var(--bg)));
+  --bloco-1-ink: var(--destaque-ink);
+  --bloco-2-ink: var(--apoio-1-ink, var(--ink));
+  --bloco-3-ink: var(--apoio-2-ink, var(--ink));
+}
+
+/* A GRADE não é redefinida aqui. `.blocos` já existe em base.css
+   como grade de seis colunas onde cada filho ocupa três (metade),
+   com `.largo` (linha inteira) e `.estreito` (um terço) para
+   quebrar a simetria. Reaproveitar é o certo: um segundo sistema
+   de grade com o mesmo nome sobrescreveria o primeiro e quebraria
+   todo slide antigo que já usa `.blocos`.
+
+   O que este estilo acrescenta é só COR. E acrescenta em três
+   degraus, para o bento ter hierarquia sem depender de tamanho:
+
+     .cheio-N   fundo na cor, para o bloco que carrega o dado
+     .aro-N     só a borda na cor, quando três cheios pesariam
+
+   Com marca de uma cor só (o caso comum), os três degraus são o
+   mesmo destaque em concentrações diferentes: ritmo por tom, sem
+   inventar cor que não é da marca. Com --apoio-1 e --apoio-2 em
+   marca.css, cada degrau vira uma cor de verdade. Mesma marcação,
+   só o marca.css muda. */
+
+.e-bento .blocos > * {
+  border: 1px solid var(--ink-tenue);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  min-width: 0;   /* sem isso, número largo estoura a coluna */
+}
+
+/* Ocupa duas linhas. Combina com .estreito para a coluna alta e
+   fina que dá ao bento o aspecto de mosaico. */
+.e-bento .blocos > .alto { grid-row: span 2; }
+
+.e-bento .blocos > .cheio-1 { background: var(--bloco-1); border-color: transparent; color: var(--bloco-1-ink); }
+.e-bento .blocos > .cheio-2 { background: var(--bloco-2); border-color: transparent; color: var(--bloco-2-ink); }
+.e-bento .blocos > .cheio-3 { background: var(--bloco-3); border-color: transparent; color: var(--bloco-3-ink); }
+
+.e-bento .blocos > .aro-1 { border-color: var(--bloco-1); border-width: 2px; }
+.e-bento .blocos > .aro-2 { border-color: var(--bloco-2); border-width: 2px; }
+.e-bento .blocos > .aro-3 { border-color: var(--bloco-3); border-width: 2px; }
+
+/* O papel "numero" tem entrelinha 0.82, que corta a caixa acima
+   dos glifos e encosta o número na legenda de baixo. */
+.e-bento .blocos > * [data-papel="numero"] { padding-bottom: 0.12em; }
+
+/* Dentro de bloco cheio, TODO texto herda a tinta do bloco. O
+   --ink-suave e o --destaque do slide foram calibrados contra o
+   fundo do SLIDE, não contra a cor do bloco.
+
+   O número é o caso mais grave: o papel "numero" vem com
+   color: var(--destaque), e dentro de .cheio-1, cujo fundo É o
+   destaque, ele fica exatamente da cor do fundo. Contraste
+   1.00:1, número invisível, e nada no HTML denuncia. */
+.e-bento .blocos > [class*="cheio"] [data-papel="numero"] { color: inherit; }
+.e-bento .blocos > [class*="cheio"] [data-papel="legenda"],
+.e-bento .blocos > [class*="cheio"] [data-papel="corpo"] { color: inherit; opacity: 0.86; }
+
+/* ------------------------------------------------------------
+   11. Cartaz
+   Quase preto, tipografia enorme ocupando a largura, raio zero,
+   um único acento vermelho. Chamada sublinhada em vez de botão.
+   Bom para frase de impacto e abertura de série.
+   ------------------------------------------------------------ */
+.e-cartaz {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #0A0A0A;
+  --bg-alt: #1A1A1A;
+  --ink: #FAFAFA;
+  --ink-suave: #9A9A9A;
+  --ink-tenue: #262626;
+  --destaque: #FF3D00;
+  --destaque-ink: #FAFAFA;
+  --font-display: 'Anton';
+  --font-corpo: 'Inter';
+  --peso-display: 400;          /* a Anton só tem um peso, e basta */
+  --leading-display: 0.92;
+  --tracking-display: -0.02em;
+  --manchete: 116px;
+  --safe-lado: 72px;
+  --safe-topo: 96px;
+  --grao-alpha: 0;
+  --grade-alpha: 0.14;
+}
+.e-cartaz [data-papel="manchete"] { text-transform: uppercase; }
+.e-cartaz .chamada {
+  border-bottom: 3px solid var(--destaque);
+  padding-bottom: 8px; display: inline-block;
+}
+
+/* ------------------------------------------------------------
+   12. Máquina
+   Telemetria: mono em tudo, cantoneiras técnicas, varredura fina,
+   fósforo âmbar. Densidade alta de rótulo, densidade baixa de
+   prosa. Bom para dado, bastidor técnico, comparação numérica.
+   ------------------------------------------------------------ */
+.e-maquina {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #0B0B0B;
+  --bg-alt: #141414;
+  --ink: #E8E4D9;
+  --ink-suave: rgba(232,228,217,0.62);
+  --ink-tenue: rgba(232,228,217,0.18);
+  --destaque: #FFB000;
+  --destaque-ink: #0B0B0B;
+  --font-display: 'Space Mono';
+  --font-corpo: 'IBM Plex Mono';
+  --peso-display: 700;
+  --leading-display: 1.12;
+  --tracking-display: -0.02em;
+  --manchete: 64px;
+  --corpo: 31px;
+  --leading-corpo: 1.5;
+  --varredura-alpha: 0.20;
+  --grao-alpha: 0;
+  --grade-alpha: 0.16;
+}
+.e-maquina [data-papel="sobretitulo"] { letter-spacing: 0.34em; }
+
+/* ------------------------------------------------------------
+   13. Película
+   Creme envelhecido, serifa de display, grão forte e vazamento de
+   luz na borda. Bom para retrospectiva, memória, história de
+   origem. Evite em conteúdo técnico: a textura briga com o dado.
+   ------------------------------------------------------------ */
+.e-pelicula {
+  --bg: #F2E4CC;
+  --bg-alt: #E3D0B0;
+  --ink: #2B211A;
+  --ink-suave: rgba(43,33,26,0.76);   /* 0.66 caia para 4.30:1 sob o vazamento */
+  --ink-tenue: rgba(43,33,26,0.22);
+  --destaque: #B4432A;
+  --destaque-ink: #F2E4CC;
+  --font-display: 'DM Serif Display';
+  --font-corpo: 'Inter';
+  --peso-display: 400;
+  --leading-display: 1.04;
+  --tracking-display: -0.014em;
+  --manchete: 92px;
+  --safe-lado: 92px;
+  --grao-alpha: 0.16;      /* fundo claro precisa de mais grao para aparecer */
+  --vazamento-alpha: 0.55;
+  --textura-alpha: 0.55;
+}
+
+/* ------------------------------------------------------------
+   14. Argila
+   Pastel, cantos muito arredondados, sombra interna e externa
+   suaves, nada de linha dura. Consumidor, bem-estar, onboarding.
+   Cansa em conteúdo sério: a forma promete leveza.
+   ------------------------------------------------------------ */
+.e-argila {
+  --bg: #EDE7FB;
+  --bg-alt: #FBF9FF;
+  --ink: #2A2340;
+  --ink-suave: rgba(42,35,64,0.72);   /* 0.64 dava 4.29:1, abaixo do AA */
+  --ink-tenue: rgba(42,35,64,0.16);
+  --destaque: #7C5CE6;
+  --destaque-ink: #FFFFFF;
+  --font-display: 'Nunito';
+  --font-corpo: 'Inter';
+  --peso-display: 900;
+  --leading-display: 1.06;
+  --tracking-display: -0.024em;
+  --manchete: 82px;
+  --safe-lado: 84px;
+  --grao-alpha: 0;
+}
+.e-argila .macio {
+  background: var(--bg-alt);
+  border-radius: 30px;
+  padding: 38px 40px;
+  box-shadow:
+    inset -3px -3px 10px rgba(255,255,255,0.9),
+    inset 3px 3px 10px rgba(42,35,64,0.06),
+    10px 12px 26px rgba(42,35,64,0.10);
+}
+
+/* ------------------------------------------------------------
+   15. e-tweet — post social
+   Reproduz a leitura de um post de rede social: avatar, nome,
+   @ e texto corrido, com a imagem anexada num retângulo de
+   cantos arredondados embaixo.
+
+   Funciona porque o formato já é conhecido: ninguém precisa
+   aprender a ler isso. A atenção vai inteira para o texto.
+
+   SEM ELEMENTOS INTERATIVOS, de propósito. Nada de curtir,
+   responder, repostar, contador de visualização ou data. Aquilo
+   é interface de um app, não é conteúdo, e num carrossel só
+   ocupa espaço e denuncia a simulação. O que fica é a
+   identidade (avatar, nome, @, selo) e a mensagem.
+
+   Dois modos, e o claro é o padrão:
+     <div class="slide f-45 e-tweet">            claro
+     <div class="slide f-45 e-tweet noturno">    escuro
+
+   Marcação em kit/composicoes.md, seção "Post social".
+   ------------------------------------------------------------ */
+
+.e-tweet {
+  --bg: #FFFFFF;
+  --bg-alt: #F7F9FA;
+  --ink: #0F1419;
+  --ink-suave: #536471;            /* 4.6:1 sobre branco, passa AA */
+  --ink-tenue: #CFD9DE;
+  --destaque: #1D9BF0;
+  --destaque-ink: #FFFFFF;
+  --font-display: 'Inter';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.14;
+  --tracking-display: -0.021em;
+  --manchete: 64px;
+  --safe-lado: 76px;
+  --grao-alpha: 0;
+
+  /* medidas do bloco social */
+  --tw-avatar: 96px;
+  --tw-nome: 34px;
+  --tw-handle: 28px;
+  --tw-selo: 30px;
+  --tw-texto: 40px;
+  --tw-borda: #EFF3F4;
+}
+
+.e-tweet.noturno {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #15202B;
+  --bg-alt: #1E2732;
+  --ink: #E7E9EA;
+  --ink-suave: #8B98A5;            /* 4.9:1 sobre #15202B, passa AA */
+  --ink-tenue: #38444D;
+  --destaque: #1D9BF0;
+  --destaque-ink: #FFFFFF;
+  --tw-borda: #2F3B45;
+}
+
+/* Cabeçalho: avatar à esquerda, nome e @ empilhados à direita. */
+.e-tweet .tw-topo {
+  display: flex; align-items: center; gap: 22px;
+  margin-bottom: 34px;
+}
+
+.e-tweet .tw-avatar {
+  width: var(--tw-avatar); height: var(--tw-avatar);
+  border-radius: 50%; object-fit: cover;
+  flex: 0 0 var(--tw-avatar);
+  background: var(--destaque);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--destaque-ink);
+  font-family: var(--font-corpo), sans-serif;
+  font-weight: 700; font-size: 38px; letter-spacing: 0.01em;
+  overflow: hidden;
+}
+.e-tweet .tw-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.e-tweet .tw-quem { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+/* O nome vai SEMPRE dentro de .tw-nome-txt, nunca solto em
+   .tw-nome. Não é preciosismo de marcação: o auditor mede o
+   contraste pelos retângulos de linha do elemento de texto, e
+   texto solto ao lado do selo faz o retângulo englobar o azul do
+   selo. O resultado é uma reprovação de contraste (2.46:1) num
+   nome que, na tela, está perfeitamente legível.
+   Com o texto no próprio span, .tw-nome deixa de ser folha de
+   texto e sai da auditoria; quem é medido é só o nome. */
+.e-tweet .tw-nome {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.e-tweet .tw-nome-txt {
+  font-family: var(--font-corpo), sans-serif;
+  font-weight: 700; font-size: var(--tw-nome);
+  color: var(--ink); letter-spacing: -0.01em; line-height: 1.2;
+}
+
+/* O @ leva data-papel="sobretitulo" para o auditor cobrar o piso
+   de 18px em vez do de corpo, mas não pode herdar a APARÊNCIA de
+   sobretítulo: caixa alta e letter-spacing largo descaracterizam
+   um @, que se lê como endereço, não como rótulo. */
+.e-tweet .tw-handle,
+.e-tweet .tw-handle[data-papel="sobretitulo"] {
+  font-family: var(--font-corpo), sans-serif;
+  font-weight: 400;
+  font-size: var(--tw-handle);
+  color: var(--ink-suave);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Selo de verificado. Vem embutido como data URI: o estilo
+   funciona em qualquer projeto sem depender de arquivo copiado
+   para a pasta certa. É decoração, então leva aria-hidden. */
+.e-tweet .tw-selo {
+  width: var(--tw-selo); height: var(--tw-selo);
+  flex: 0 0 var(--tw-selo);
+  background-repeat: no-repeat; background-size: contain; background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 22 22' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.855-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.69-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.636.433 1.221.878 1.69.47.446 1.055.752 1.69.883.635.13 1.294.083 1.902-.141.27.587.7 1.086 1.24 1.44s1.167.551 1.813.568c.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.223 1.261.272 1.894.14.633-.131 1.217-.437 1.687-.883.445-.47.751-1.054.882-1.69.132-.633.084-1.29-.14-1.896.587-.273 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z' fill='%231D9BF0'/%3E%3C/svg%3E");
+}
+
+/* Corpo do post. Bem maior que um post real, porque aqui ele é
+   lido a um braço de distância no feed, não na mão. */
+.e-tweet .tw-texto {
+  font-family: var(--font-corpo), sans-serif;
+  font-weight: 400;
+  font-size: var(--tw-texto);
+  line-height: 1.46;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.e-tweet .tw-texto b,
+.e-tweet .tw-texto strong { font-weight: 700; }
+
+/* Imagem anexada: retângulo de cantos arredondados abaixo do
+   texto. Sem card de link, sem título, sem descrição: a imagem
+   pura, do jeito que um anexo aparece. */
+.e-tweet .tw-midia {
+  display: block; width: 100%;
+  margin-top: 30px;
+  border-radius: 22px;
+  border: 1px solid var(--tw-borda);
+  object-fit: cover;
+  max-height: var(--tw-midia-h, 620px);
+}
+
+/* Manchete grande, para a capa em modo post. */
+.e-tweet [data-papel="manchete"] {
+  font-family: var(--font-corpo), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+
+/* ============================================================
+   ESTILOS 16 A 21
+   Vindos de um lote de referências reais. Dois deles vivem sobre
+   foto, e é onde a régua de contraste mais cobra: leia a nota de
+   véu de cada um antes de usar.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   16. Cartaz foto
+   Frase curta e pesada sobre foto escurecida. É o formato mais
+   replicado hoje, e é replicado porque funciona: a foto entrega
+   clima, a tipografia entrega a frase, e não há terceiro elemento
+   disputando.
+
+   Três coisas fazem ou quebram este estilo:
+
+     1. A FRASE PRECISA SER CURTA. Até doze palavras. Ele não
+        comporta parágrafo, e tentar acomodar um vira poster ruim
+     2. A FOTO PRECISA DE ESCURO. Sem véu forte, o creme sobre
+        foto clara é ilegível. Aqui o scrim não é opcional
+     3. A TIPOGRAFIA ENCOSTA. Entrelinha apertada, quase colada:
+        é o bloco de texto que vira forma, não a palavra solta
+
+   Bom para citação, manifesto, abertura de série, frase de
+   posicionamento. Ruim para qualquer coisa com dado ou lista.
+   ------------------------------------------------------------ */
+.e-cartaz-foto {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #14100C;
+  --bg-alt: #1E1813;
+  --ink: #F7F0E0;              /* creme, não branco: branco puro sobre
+                                  foto vibra e endurece a imagem */
+  --ink-suave: rgba(247,240,224,0.76);
+  --ink-tenue: rgba(247,240,224,0.22);
+  --destaque: #E8C36B;
+  --destaque-ink: #14100C;
+  --font-display: 'Nunito';    /* grotesca arredondada, peso 900 */
+  --font-corpo: 'Inter';
+  --peso-display: 900;
+  --leading-display: 0.92;     /* colado de propósito */
+  --tracking-display: -0.03em;
+  --manchete: 104px;
+  --safe-lado: 84px;
+  --grao-alpha: 0.05;
+
+  /* Véu pesado é regra, não gosto. */
+  --scrim-topo: 0.42;
+  --scrim-base: 0.72;
+  --vinheta-forca: 0.5;
+}
+.e-cartaz-foto [data-papel="manchete"] { text-wrap: balance; }
+
+/* A atribuição fica pequena e discreta embaixo da frase: ela dá
+   procedência sem competir. Grande demais, vira legenda e rouba
+   o silêncio que o formato depende.
+
+   Leva SEMPRE data-papel="fonte". Sem isso o auditor a trata como
+   corpo e cobra piso de 30px, reprovando um crédito que é para
+   ser pequeno mesmo:
+
+     <p class="creditagem" data-papel="fonte">cartas a um jovem
+     poeta, rainer maria rilke</p>                              */
+.e-cartaz-foto .creditagem,
+.e-cartaz-foto .creditagem[data-papel="fonte"] {
+  font-family: var(--font-corpo), sans-serif;
+  font-size: 26px; font-weight: 500;
+  color: var(--ink-suave);
+  margin-top: 20px;
+  /* O papel "fonte" traz caixa alta e espaçamento de versalete,
+     que aqui endurece a atribuição e compete com a frase. Ela
+     precisa soar como sussurro, em caixa normal. */
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------
+   17. Tarja
+   Texto dentro de faixas de cor sólida empilhadas sobre a foto.
+   Resolve o problema de contraste pela raiz: a frase nunca toca a
+   imagem, ela fica dentro de um retângulo opaco.
+
+   Por isso é o estilo mais seguro para foto difícil, com muita
+   informação visual ou área clara imprevisível. Onde o cartaz
+   foto exigiria uma foto boa, a tarja aceita quase qualquer uma.
+
+   As faixas têm larguras diferentes porque acompanham o texto, e
+   é esse desalinhamento que dá o aspecto de recorte manual. Faixa
+   de largura total vira legenda de vídeo.
+   ------------------------------------------------------------ */
+.e-tarja {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #241B14;
+  --bg-alt: #33261C;
+  --ink: #FBF6EC;
+  --ink-suave: rgba(251,246,236,0.74);
+  --ink-tenue: rgba(251,246,236,0.24);
+  --destaque: #6B4423;
+  --destaque-ink: #FBF6EC;
+  --font-display: 'Archivo';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.0;
+  --tracking-display: -0.03em;
+  --manchete: 84px;
+  --safe-lado: 76px;
+  --grao-alpha: 0.03;
+  --scrim-topo: 0.10;
+  --scrim-base: 0.30;
+}
+
+/* display:inline faz a faixa acompanhar a linha do texto, com
+   box-decoration-break para cada linha ganhar o próprio retângulo
+   e o respiro nas pontas. É o que produz o degrau irregular. */
+.e-tarja .tarja {
+  display: inline;
+  background: var(--tarja-cor, var(--ink));
+  color: var(--tarja-ink, var(--bg));
+  padding: 0.1em 0.24em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  line-height: 1.32;
+}
+.e-tarja .tarja.escura { --tarja-cor: var(--destaque); --tarja-ink: var(--destaque-ink); }
+.e-tarja .tarja.clara  { --tarja-cor: var(--ink);      --tarja-ink: var(--bg); }
+
+/* ------------------------------------------------------------
+   18. Cartela clara
+   Fundo claro com papel quadriculado, cartões brancos flutuando e
+   marcador colorido em cada item. É o estilo de lista mais
+   legível do catálogo, e o mais fácil de ler no celular.
+
+   A sombra é larga e quase transparente. Sombra curta e escura
+   embaixo de cartão branco é a assinatura mais reconhecível de
+   arte gerada por máquina.
+   ------------------------------------------------------------ */
+.e-cartela-clara {
+  --bg: #EFF1F5;
+  --bg-alt: #FFFFFF;
+  --ink: #14161C;
+  --ink-suave: rgba(20,22,28,0.62);
+  --ink-tenue: rgba(20,22,28,0.12);
+  --destaque: #F04E23;
+  --destaque-ink: #FFFFFF;
+  --font-display: 'Inter Tight';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.0;
+  --tracking-display: -0.036em;
+  --manchete: 82px;
+  --safe-lado: 72px;
+  --grao-alpha: 0;
+  /* Usa a .grade de base.css como papel quadriculado. Calibrada
+     no limite da percepção: ela dá superfície, não desenha. */
+  --grade-cor: rgba(20,22,28,0.07);
+  --grade-alpha: 1;
+  --grade-passo: 52px;
+}
+.e-cartela-clara .cartao {
+  background: var(--bg-alt);
+  border-radius: 26px;
+  padding: 26px 32px;
+  display: flex; align-items: center; gap: 20px;
+  box-shadow: 0 10px 30px rgba(20,22,28,0.07);
+}
+/* O marcador é ÍCONE, não texto: leva sempre aria-hidden="true".
+   O significado está na frase ao lado, e sem o atributo o auditor
+   cobra dele piso de corpo (30px) e contraste AA de um símbolo
+   de 26px que é pura pontuação visual.
+
+     <div class="marcador" aria-hidden="true">x</div>            */
+.e-cartela-clara .marcador {
+  flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--marcador-cor, var(--destaque));
+  color: var(--destaque-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-corpo), sans-serif;
+  font-weight: 700; font-size: 26px; line-height: 1;
+}
+.e-cartela-clara .marcador.ok { --marcador-cor: #16A34A; }
+
+/* ------------------------------------------------------------
+   19. Suplemento
+   Serifa editorial com itálico, um coral quente e ornamento
+   geométrico: asterisco, seta em círculo, etiqueta em versalete.
+   Tem cara de caderno de revista, não de post.
+
+   O ornamento é pontuação, não enfeite: um por slide, no canto,
+   marcando começo ou fim. Espalhado pelo slide vira scrapbook.
+   ------------------------------------------------------------ */
+.e-suplemento {
+  --bg: #E6E9E3;
+  --bg-alt: #F5F6F2;
+  --ink: #1A1C19;
+  --ink-suave: rgba(26,28,25,0.64);
+  --ink-tenue: rgba(26,28,25,0.16);
+  --destaque: #E4553A;
+  --destaque-ink: #FFFFFF;
+  --font-display: 'Instrument Serif';
+  --font-corpo: 'Inter';
+  --font-contraste: 'Inter';
+  --contraste-estilo: normal;
+  --contraste-peso: 700;
+  --contraste-escala: 0.9;
+  --peso-display: 400;         /* serifa de display não precisa de peso */
+  --leading-display: 1.04;
+  --tracking-display: -0.012em;
+  --manchete: 96px;
+  --safe-lado: 84px;
+  --grao-alpha: 0.03;
+}
+.e-suplemento .citacao-serif {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: var(--manchete);
+  line-height: var(--leading-display);
+  color: var(--ink);
+}
+/* Asterisco de seis pontas, o ornamento da casa. */
+.e-suplemento .asterisco {
+  width: var(--ast-tam, 64px); height: var(--ast-tam, 64px);
+  background: var(--destaque);
+  clip-path: polygon(47% 0%,53% 0%,56% 38%,84% 14%,88% 19%,64% 45%,100% 47%,100% 53%,
+                     64% 55%,88% 81%,84% 86%,56% 62%,53% 100%,47% 100%,44% 62%,16% 86%,
+                     12% 81%,36% 55%,0% 53%,0% 47%,36% 45%,12% 19%,16% 14%,44% 38%);
+}
+/* Leva data-papel="sobretitulo": o piso dele é 18px, e a etiqueta
+   vive em 22px de propósito. Sem o papel, o auditor cobra os 30px
+   de corpo e reprova. */
+.e-suplemento .etiqueta {
+  display: inline-block;
+  font-family: var(--font-corpo), sans-serif;
+  font-size: 22px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-suave);
+  border: 1px solid var(--ink-tenue);
+  border-radius: 999px;
+  padding: 9px 20px;
+}
+
+/* ------------------------------------------------------------
+   20. Anotado
+   Pílulas, palavra circulada à mão, sublinhado torto. Simula a
+   marcação de quem leu e grifou, e por isso passa proximidade
+   onde um layout limpo passaria distância.
+
+   Regra única e dura: UMA marcação por slide. Duas já viram
+   caderno de estudante e a hierarquia se perde, porque marcação
+   só significa alguma coisa quando é exceção.
+   ------------------------------------------------------------ */
+.e-anotado {
+  --bg: #1B4DF5;
+  --bg-alt: #143BC4;
+  --ink: #FFFFFF;
+  --ink-suave: rgba(255,255,255,0.88);   /* 0.80 dava 4.47:1 sobre o azul,
+                                            raspando no mínimo de 4.5 */
+  --ink-tenue: rgba(255,255,255,0.28);
+  --destaque: #D4FF4F;
+  --destaque-ink: #12173A;
+  --font-display: 'Plus Jakarta Sans';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.06;
+  --tracking-display: -0.03em;
+  --manchete: 82px;
+  --safe-lado: 76px;
+  --grao-alpha: 0;
+}
+.e-anotado .pilula {
+  display: inline-block;
+  background: var(--pilula-cor, var(--bg-alt));
+  color: var(--pilula-ink, var(--ink));
+  border: 2px solid var(--ink-tenue);
+  border-radius: 999px;
+  padding: 14px 30px;
+  font-family: var(--font-corpo), sans-serif;
+  font-size: 32px; font-weight: 600;
+}
+.e-anotado .pilula.acento { --pilula-cor: var(--destaque); --pilula-ink: var(--destaque-ink); border-color: transparent; }
+.e-anotado .pilula.vazia  { --pilula-cor: transparent; }
+
+/* Circulado: elipse desenhada em volta da palavra, com leve giro
+   para não parecer forma vetorial perfeita. */
+.e-anotado .circulado { position: relative; display: inline-block; padding: 0 0.12em; }
+.e-anotado .circulado::after {
+  content: ""; position: absolute; inset: -22% -12%;
+  border: 4px solid var(--destaque);
+  border-radius: 50%;
+  transform: rotate(-2.5deg) scaleX(1.04);
+  pointer-events: none;
+}
+/* Sublinhado com espessura desigual, como traço de caneta. */
+.e-anotado .grifado {
+  background: linear-gradient(var(--destaque), var(--destaque)) 0 88% / 100% 0.18em no-repeat;
+  padding-bottom: 0.06em;
+}
+
+/* ------------------------------------------------------------
+   21. Peso misto
+   Preto profundo e uma frase onde metade das palavras é leve e
+   metade é pesada. O contraste de peso faz o trabalho que a cor
+   faria, e por isso o slide sustenta uma paleta de duas cores.
+
+   Serve quando a frase tem uma oposição embutida ("não é X, é Y"):
+   o peso marca qual metade é a tese. Sem oposição no texto, o
+   recurso vira decoração e o slide fica arbitrário.
+   ------------------------------------------------------------ */
+.e-peso-misto {
+  --acento: var(--destaque-claro, var(--destaque));
+  --bg: #0B0B0B;
+  --bg-alt: #151515;
+  --ink: #F2F2F2;
+  --ink-suave: rgba(242,242,242,0.68);
+  --ink-tenue: rgba(242,242,242,0.18);
+  --destaque: #FF7A1A;
+  --destaque-ink: #0B0B0B;
+  --font-display: 'Sora';
+  --font-corpo: 'Inter';
+  --peso-display: 800;
+  --leading-display: 1.08;
+  --tracking-display: -0.03em;
+  --manchete: 88px;
+  --safe-lado: 80px;
+  --grao-alpha: 0.03;
+}
+/* A metade leve da frase. Peso 400 contra 800 é distância
+   suficiente; 600 contra 800 lê como erro de renderização. */
+.e-peso-misto .leve { font-weight: 400; color: var(--ink-suave); }
+.e-peso-misto .forte { font-weight: 800; color: var(--ink); }
+
+/* Caixa de apoio com borda fina, para o complemento da frase. */
+.e-peso-misto .moldura-fina {
+  display: inline-block;
+  border: 1px solid var(--ink-tenue);
+  border-radius: 14px;
+  padding: 22px 28px;
+}
