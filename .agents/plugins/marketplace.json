@@ -1,0 +1,20 @@
+{
+  "name": "postsky",
+  "interface": {
+    "displayName": "Post Sky"
+  },
+  "plugins": [
+    {
+      "name": "postsky-codex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/postsky-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}
