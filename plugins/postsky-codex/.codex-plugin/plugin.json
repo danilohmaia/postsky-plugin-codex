@@ -1,0 +1,31 @@
+{
+  "name": "postsky-codex",
+  "version": "3.0.0",
+  "description": "Cria carrosséis de Instagram, audita os PNGs e oferece edição visual no Post Sky Studio local.",
+  "author": {
+    "name": "Danilo Maia",
+    "url": "https://instagram.com/danilohmaia"
+  },
+  "homepage": "https://github.com/danilohmaia/postsky-plugin-codex",
+  "repository": "https://github.com/danilohmaia/postsky-plugin-codex",
+  "license": "Proprietary",
+  "keywords": ["instagram", "carousel", "content", "design", "studio"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Post Sky",
+    "shortDescription": "Carrosséis completos com editor visual local.",
+    "longDescription": "Pesquisa, copy, identidade visual, slides auditados e edição pós-geração no Post Sky Studio, com autosave e exportação PNG/ZIP.",
+    "developerName": "Danilo Maia",
+    "category": "Creativity",
+    "capabilities": ["Create", "Interactive", "Write"],
+    "defaultPrompt": [
+      "Crie um carrossel sobre este tema.",
+      "Transforme este texto em carrossel.",
+      "Abra meu carrossel no Post Sky Studio."
+    ],
+    "brandColor": "#E31B23",
+    "composerIcon": "./assets/postsky-mark.svg",
+    "logo": "./assets/postsky-logo.svg",
+    "logoDark": "./assets/postsky-logo-dark.svg"
+  }
+}
